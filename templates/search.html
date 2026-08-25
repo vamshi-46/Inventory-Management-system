@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Products</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Search Products</h1>
+
+    <form method="POST" class="search-form">
+
+        <input
+            type="text"
+            name="keyword"
+            placeholder="Search by Product Name or Category"
+            required>
+
+        <button type="submit" class="btn blue">
+            Search
+        </button>
+
+        <a href="/" class="btn gray">
+            Back
+        </a>
+
+    </form>
+
+    {% if products %}
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Supplier</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for product in products %}
+
+        <tr>
+
+            <td>{{ product.id }}</td>
+
+            <td>{{ product.product_name }}</td>
+
+            <td>{{ product.category }}</td>
+
+            <td>₹{{ product.price }}</td>
+
+            <td>{{ product.quantity }}</td>
+
+            <td>{{ product.supplier }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% elif request.method == "POST" %}
+
+    <p class="no-result">
+        No matching products found.
+    </p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
